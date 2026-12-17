@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Linha do Tempo — Prefeitura de Santa Rita do Sapucaí</title>
-<meta name="description" content="A lista do que a Prefeitura fez: 984 coisas — eventos, ações, obras e prêmios — agrupadas das 1.353 publicações do @prefeiturasrs, de janeiro de 2025 até a atualidade. Clique num item para ver as publicações-fonte.">
+<meta name="description" content="Linha do Tempo da Prefeitura de Santa Rita do Sapucaí — de Jan/25 até a atualidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 
 /* ===== hero com foto de drone da cidade ===== */
-.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0d2137}
+.hero{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0d2137}
 /* foto escurecida em 80% (brightness .2) e descida: enquadramento no topo
    para aparecer um pouco de céu, o morro e a cidade logo abaixo */
 .hero img.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 8%;filter:brightness(.2)}
@@ -40,8 +40,6 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .hero .linha1 a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:-.01em;
   font-size:clamp(34px,6vw,56px);line-height:1.02;margin:64px 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.hero .sub{font-size:16px;line-height:1.55;max-width:66ch;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65)}
-.hero .sub a{font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .btn-insta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:800;font-size:14.5px;
   padding:11px 18px;border-radius:999px}
@@ -49,21 +47,6 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .btn-planilha{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;font-weight:800;font-size:14.5px;
   padding:10px 17px;border:2px solid #fff;border-radius:999px}
 .btn-planilha:hover{background:#fff;color:#111}
-/* status de atualizacao: mesmo pontinho do Elifoot (verde/amarelo/vermelho) */
-.sync-status{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
-.sync-dot{width:9px;height:9px;border-radius:50%;background:#9AA3B2;position:relative;flex:none}
-.sync-dot.ok{background:#12B15C;box-shadow:0 0 0 0 rgba(18,177,92,.6);animation:pulse-dot 2s infinite}
-.sync-dot.busy{background:#F2C230;animation:pulse-dot 1s infinite}
-.sync-dot.err{background:#FF5A62}
-@keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(18,177,92,.5)}70%{box-shadow:0 0 0 8px rgba(18,177,92,0)}100%{box-shadow:0 0 0 0 rgba(18,177,92,0)}}
-.hero .sync-status{color:#fff;background:rgba(5,18,32,.55);border:1px solid rgba(255,255,255,.35);
-  padding:9px 14px;border-radius:999px;backdrop-filter:blur(4px)}
-.hero .sync-status button{color:#ffe9a8;font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.stats{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:rgba(255,255,255,.9);
-  padding:12px 0 0;letter-spacing:.02em}
-.stats b{color:#fff}
-.abas .sync-mini{margin-left:auto;display:flex;align-items:center;gap:7px;padding:13px 2px 11px;
-  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap}
 
 /* ===== cabeçalho de jornal (compacto) ===== */
 .topo{border-bottom:3px double var(--ink);padding:18px 0 0}
@@ -103,27 +86,26 @@ select,input[type=search]{font:inherit;font-size:14px;color:var(--ink);backgroun
 #limpar{font-size:13px;font-weight:700;color:var(--blue);min-height:38px;padding:0 4px;display:none}
 #limpar.show{display:inline-block}
 
+main{padding-bottom:36px}
 .titulo-pagina{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 0 4px}
 .titulo-pagina h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,4vw,32px);font-weight:800}
-.titulo-pagina p{color:var(--muted);font-size:13.5px}
 
 /* ===== lista / planilha ===== */
-.cabecalho{display:grid;grid-template-columns:76px 104px 1fr 190px 74px 28px;gap:14px;align-items:center;
+.cabecalho{display:grid;grid-template-columns:88px 104px 1fr 190px 74px 28px;gap:14px;align-items:center;
   padding:10px 10px 8px;border-bottom:2px solid var(--ink);
   font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .mes{display:flex;justify-content:space-between;gap:10px;background:var(--band);color:var(--band-ink);
   padding:7px 12px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase}
 .mes:first-of-type{margin-top:8px}
-.linha{display:grid;grid-template-columns:76px 104px 1fr 190px 74px 28px;gap:14px;align-items:center;
+.linha{display:grid;grid-template-columns:88px 104px 1fr 190px 74px 28px;gap:14px;align-items:center;
   padding:9px 10px;border-bottom:1px solid var(--line)}
 .linha:hover{background:var(--hover)}
-.fotinha{position:relative;width:76px;height:62px;border-radius:5px;overflow:hidden;display:block;
+.fotinha{position:relative;width:88px;height:72px;border-radius:5px;overflow:hidden;display:block;
   background:linear-gradient(140deg,var(--c,#666),#222 85%);border:1px solid var(--line)}
 .fotinha .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:"Playfair Display",serif;
   font-size:26px;font-weight:800;color:rgba(255,255,255,.85)}
-.fotinha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .35s}
-.fotinha img.ok{opacity:1}
+.fotinha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .fotinha .play{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.82);color:#fff;
   font-size:9px;line-height:1;padding:3px 5px;border-radius:3px;z-index:2}
 .data{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);line-height:1.45}
@@ -142,7 +124,6 @@ select,input[type=search]{font:inherit;font-size:14px;color:var(--ink);backgroun
 .frota-selo{display:inline-flex;align-items:center;border:1px solid var(--blue);color:var(--blue);
   font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .mes.frota-band{background:var(--blue);color:var(--blue-ink)}
-.frota-nota{padding:9px 12px;border-bottom:1px solid var(--line2);background:var(--paper2);color:var(--muted);font-size:13px;line-height:1.55}
 .col-sec{font-size:13px;color:var(--muted)}
 .curtidas{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right;color:var(--muted);white-space:nowrap}
 .curtidas b{color:var(--ink);font-weight:600}
@@ -157,7 +138,6 @@ select,input[type=search]{font:inherit;font-size:14px;color:var(--ink);backgroun
 .paginacao button.on{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
 .paginacao button:disabled{opacity:.35;cursor:default}
 .paginacao .ret{color:var(--faint);padding:0 2px}
-.pag-info{text-align:center;color:var(--muted);font-size:12.5px;font-family:"IBM Plex Mono",monospace;padding-bottom:10px}
 .empty{text-align:center;padding:64px 16px;color:var(--muted)}
 .empty .big{font-family:"Playfair Display",serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:8px}
 /* ===== jornais publicados ===== */
@@ -180,8 +160,6 @@ select,input[type=search]{font:inherit;font-size:14px;color:var(--ink);backgroun
   .jornal .j-acoes{grid-column:1/-1;flex-direction:row}
   .jornal .j-acoes a{flex:1}
 }
-footer{border-top:3px double var(--ink);margin-top:26px;padding:18px 0 46px;color:var(--muted);font-size:13px;line-height:1.7}
-footer a{color:var(--blue);font-weight:600}
 
 @media (min-width:761px){.tema .meta .sec,.tema .meta .dt{display:none}}
 @media (max-width:760px){
@@ -189,8 +167,8 @@ footer a{color:var(--blue);font-weight:600}
   .abas-in{gap:2px 18px}
   .aba{font-size:14.5px;padding:11px 1px 9px}
   .cabecalho{display:none}
-  .linha{grid-template-columns:60px 1fr auto;gap:11px;padding:9px 2px}
-  .fotinha{width:60px;height:54px}
+  .linha{grid-template-columns:68px 1fr auto;gap:11px;padding:9px 2px}
+  .fotinha{width:68px;height:60px}
   .data,.col-sec,.seta{display:none}
   .tema a.tit{font-size:14.5px}
   .curtidas{font-size:12px}
@@ -198,8 +176,6 @@ footer a{color:var(--blue);font-weight:600}
   .hero{min-height:300px}
   .hero-in{padding:20px 14px 18px}
   .hero h1{margin-top:44px}
-  .hero .sub{font-size:15px}
-  .abas .sync-mini .sync-txt{display:none}
 }
 
 /* ===== item agrupado expansível: fontes (rastreabilidade) ===== */
@@ -208,34 +184,60 @@ button.fotinha{cursor:pointer;padding:0;text-align:left}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tema button.tit:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .meta .cat{font-weight:700;color:var(--ink)}
-.meta .nposts{font-family:"IBM Plex Mono",monospace;font-size:11.5px}
 button.seta{cursor:pointer;padding:6px 0 6px 8px}
 .linha.aberta{background:var(--hover)}
 .linha.aberta .seta{color:var(--blue)}
-.fontes{border-bottom:1px solid var(--line2);background:var(--paper2);padding:10px 12px 12px 100px}
-.fontes .f-cab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.fonte{display:grid;grid-template-columns:44px 92px 1fr auto 20px;gap:11px;align-items:center;
+.fontes{border-bottom:1px solid var(--line2);background:var(--paper2);padding:14px 12px}
+.fonte{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto 20px;gap:11px;align-items:center;
   padding:6px 4px;border-top:1px solid var(--line)}
 .fonte:hover{background:var(--hover)}
 .fonte .mini{width:44px;height:38px;border-radius:4px;overflow:hidden;position:relative;display:block;
   background:linear-gradient(140deg,var(--c,#666),#222 85%);border:1px solid var(--line)}
-.fonte .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
-.fonte .mini img.ok{opacity:1}
+.fonte .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fonte .f-data{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
 .fonte .f-tema{font-size:13.5px;line-height:1.4;min-width:0}
 .fonte .f-tema:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .fonte .f-likes{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap}
 .fonte .f-seta{color:var(--faint);text-align:right}
 .mostrar-todas{margin-top:8px;font-size:13px;font-weight:700;color:var(--blue);padding:8px 2px}
+/* legenda da publicacao, embaixo do item ao clicar na fotinha */
+.legenda-bloco{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.legenda-foto{position:relative;width:150px;height:150px;border-radius:8px;overflow:hidden;display:block;
+  background:linear-gradient(140deg,var(--c,#666),#222 85%);border:1px solid var(--line)}
+.legenda-foto .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:"Playfair Display",serif;
+  font-size:44px;font-weight:800;color:rgba(255,255,255,.85)}
+.legenda-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.legenda-foto .play{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.82);color:#fff;
+  font-size:10px;line-height:1;padding:4px 6px;border-radius:3px;z-index:2}
+.legenda-cab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.legenda-cab a{color:var(--blue);font-weight:700;letter-spacing:.04em}
+.legenda-cab a:hover{text-decoration:underline;text-underline-offset:3px}
+.legenda-texto{white-space:pre-wrap;font-size:14.5px;line-height:1.65;max-width:74ch;margin-top:7px;overflow-wrap:anywhere}
+.legenda-texto a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.legenda-status{color:var(--muted);font-size:14px;line-height:1.55;margin-top:7px}
+.legenda-status button{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fonte .f-meio{display:grid;grid-template-columns:92px minmax(0,1fr);gap:11px;align-items:center;min-width:0}
+.btn-legenda{font-size:12.5px;font-weight:700;color:var(--blue);border:1px solid var(--line2);
+  border-radius:999px;padding:5px 11px;background:var(--paper);white-space:nowrap;min-height:32px}
+.btn-legenda:hover{border-color:var(--blue)}
+.btn-legenda[aria-expanded="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.fonte-legenda{padding:4px 4px 14px 55px;border-top:1px dashed var(--line2)}
 .mostrar-todas:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){
   .tema button.tit{font-size:14.5px}
-  .fontes{padding:10px 4px 12px}
-  .fonte{grid-template-columns:40px 1fr auto;gap:9px}
+  .fontes{padding:12px 4px}
+  .legenda-bloco{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .legenda-foto{width:96px;height:96px}
+  .legenda-foto .ini{font-size:32px}
+  .legenda-texto{font-size:14px}
+  .fonte{grid-template-columns:40px minmax(0,1fr) auto;gap:9px}
   .fonte .mini{width:40px;height:36px}
+  .fonte .f-meio{display:block}
   .fonte .f-data{display:block;font-size:11px}
+  .fonte .f-likes{display:none}
   .fonte .f-seta{display:none}
+  .fonte-legenda{padding-left:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -252,13 +254,11 @@ button.seta{cursor:pointer;padding:6px 0 6px 8px}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
         Instagram @prefeiturasrs ↗</a>
       <a class="btn-planilha" href="https://docs.google.com/spreadsheets/d/1tJiNdAPBGgx0lDqmal4JkskiuVefyySYW15Mck7hJtM/edit?usp=drivesdk" target="_blank" rel="noopener">Planilha ↗</a>
-      <span class="sync-status"><span class="sync-dot busy" title="Status de atualização"></span><span id="syncText">Ligando na planilha…</span><span id="relogio" aria-label="Hora atual"></span><button id="verificar" type="button">Verificar agora</button></span>
     </div>
-    <p class="stats" id="stats"></p>
   </div>
 </header>
 
-<nav class="abas" aria-label="Páginas"><div class="abas-in"><span id="abas" style="display:contents"></span><span class="sync-mini"><span class="sync-dot busy" title="Status de atualização"></span><span class="sync-txt" id="syncMini">verificando…</span></span></div></nav>
+<nav class="abas" aria-label="Páginas"><div class="abas-in"><span id="abas" style="display:contents"></span></div></nav>
 
 <div class="tools"><div class="tools-in">
   <label for="selSec">Secretaria</label>
@@ -267,7 +267,7 @@ button.seta{cursor:pointer;padding:6px 0 6px 8px}
   <select id="selAno"><option value="">Todos</option><option value="2026">2026</option><option value="2025">2025</option></select>
   <label class="busca" aria-label="Buscar">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-    <input id="q" type="search" placeholder="Buscar tema… (ex.: carros, copasa, asfalto)">
+    <input id="q" type="search" placeholder="Buscar tema…">
   </label>
   <div class="seg" id="ordens" role="group" aria-label="Ordenar">
     <button data-ordem="recentes">Recentes</button><button data-ordem="antigos">Antigos</button>
@@ -276,16 +276,12 @@ button.seta{cursor:pointer;padding:6px 0 6px 8px}
 </div></div>
 
 <main class="wrap">
-  <div class="titulo-pagina"><h2 id="pagTitulo"></h2><p id="pagDesc"></p></div>
+  <div class="titulo-pagina"><h2 id="pagTitulo"></h2></div>
   <div class="cabecalho" aria-hidden="true"><span>Foto</span><span>Quando</span><span>O que foi feito</span><span>Secretaria</span><span style="text-align:right">♥ Curtidas</span><span></span></div>
   <div id="list"></div>
   <nav class="paginacao" id="paginacao" aria-label="Páginas da lista"></nav>
-  <p class="pag-info" id="pagInfo"></p>
 </main>
 
-<footer><div class="wrap">
-  Fonte: Instagram <a href="https://www.instagram.com/prefeiturasrs/" target="_blank" rel="noopener">@prefeiturasrs</a>, de 1º de janeiro de 2025 até a atualidade. As 1.353 publicações foram agrupadas em <b>984 coisas feitas</b>: convite e pós-evento viram um item só (a Festa de Santa Rita 2026, por exemplo, reúne 114 publicações num item). Clique numa linha para ver as publicações-fonte, com link para o Instagram — é a rastreabilidade de cada item. ★ = também saiu no <a href="https://www.instagram.com/leandromendes.srs/" target="_blank" rel="noopener">@leandromendes.srs</a>. <b>Prêmios Prefeitura</b> = o que a Prefeitura e o município ganharam. <b>Prêmios Cidade</b> = pessoas, atletas, equipes, empresas e entidades da cidade que ganharam prêmio. Buscando carro/frota/van, as compras de veículos vêm primeiro, agrupadas como <b>Renovação da frota — veículos comprados</b> (patrol e Duster com publicação-fonte; Oroch, Spin, Argo e Van sem post nomeando o modelo nesta base); exposição de carros antigos vai para temas relacionados, no fim. <span class="sync-status" style="display:inline-flex;vertical-align:middle;margin-left:6px"><span class="sync-dot busy" title="Status de atualização"></span><span id="syncText2"></span></span> O site lê direto da <a href="https://docs.google.com/spreadsheets/d/1tJiNdAPBGgx0lDqmal4JkskiuVefyySYW15Mck7hJtM/edit?usp=drivesdk" target="_blank" rel="noopener">planilha</a>: mudou a secretaria, o tema, a data ou as curtidas de uma publicação lá, muda aqui ao recarregar a página — ou em até um minuto, com a página aberta. Linha nova na planilha entra como item novo; linha apagada sai do site. O agrupamento (convite + pós-evento num item só) fica na base do site; para corrigir a categoria pela planilha, escreva <b>categoria</b> na primeira coluna livre (M) e preencha Eventos, Ações, Obras, Prêmios Prefeitura, Prêmios Cidade ou Avisos. Para tirar uma publicação do site sem apagar a linha, crie a coluna <b>ocultar</b> (N) e marque x. Posts novos do Instagram entram na atualização de 12 horas, já agrupados no item certo e também na planilha.
-</div></footer>
 
 <script src="fotos-1.js"></script>
 <script src="fotos-2.js"></script>
@@ -322,9 +318,8 @@ var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto
 var MESES3=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 
-/* ===== planilha ligada =====
-   O site lê a planilha ao abrir, ao clicar em "Verificar agora" e a cada
-   minuto com a página aberta. Editou secretaria, tema, data, curtidas,
+/* ===== planilha ligada (sem texto de status na página) =====
+   O site lê a planilha ao abrir e a cada minuto com a página aberta. Editou secretaria, tema, data, curtidas,
    tipo ou cruzamento lá, muda aqui. Linha nova entra como item novo;
    linha apagada (ou marcada na coluna opcional "ocultar") sai do site.
    Coluna opcional "categoria" (M) corrige Eventos/Ações/Obras/Prêmios/Avisos.
@@ -392,15 +387,15 @@ function derivar(it){
 itens.forEach(derivar);
 
 var PAGINAS=[
- {id:"tudo",rotulo:"Linha do Tempo",titulo:"Linha do Tempo",desc:"Tudo o que a Prefeitura fez, do mais recente para trás, a partir do Instagram @prefeiturasrs.",ordem:"recentes",sub:"coisas feitas"},
- {id:"eventos",rotulo:"Eventos",titulo:"Eventos",desc:"Cada evento é um item só — convite, cobertura e pós-evento agrupados.",ordem:"recentes",sub:"eventos"},
- {id:"acoes",rotulo:"Ações",titulo:"Ações",desc:"Campanhas, mutirões, entregas e atendimentos à população.",ordem:"recentes",sub:"ações"},
- {id:"obras",rotulo:"Obras",titulo:"Obras",desc:"Asfalto, Copasa, pontes, calçamento, iluminação e melhorias nos bairros.",ordem:"recentes",sub:"obras"},
- {id:"premiosPrefeitura",rotulo:"Prêmios Prefeitura",titulo:"Prêmios para a Prefeitura",desc:"Só os prêmios, selos e rankings que a Prefeitura e o município receberam.",ordem:"recentes",sub:"prêmios da Prefeitura"},
- {id:"premiosCidade",rotulo:"Prêmios Cidade",titulo:"Prêmios Cidade",desc:"Pessoas, atletas, equipes, empresas e entidades da cidade que ganharam prêmio — separados dos prêmios da Prefeitura.",ordem:"recentes",sub:"prêmios da cidade"},
- {id:"avisos",rotulo:"Avisos",titulo:"Avisos",desc:"Comunicados, horários, alertas, editais e prazos.",ordem:"recentes",sub:"avisos"},
- {id:"prefeito",rotulo:"Prefeito",titulo:"Ações do Prefeito",desc:"O que também saiu no Instagram do prefeito Leandro Mendes (★), mais o que cita o prefeito.",ordem:"recentes",sub:"itens do prefeito"},
- {id:"jornais",rotulo:"Jornais publicados",titulo:"Jornais publicados",desc:"Os jornais com matérias da Prefeitura, em PDF para ler e baixar.",ordem:"recentes",sub:"jornais"}
+ {id:"tudo",rotulo:"Linha do Tempo",titulo:"Linha do Tempo",ordem:"recentes"},
+ {id:"eventos",rotulo:"Eventos",titulo:"Eventos",ordem:"recentes"},
+ {id:"acoes",rotulo:"Ações",titulo:"Ações",ordem:"recentes"},
+ {id:"obras",rotulo:"Obras",titulo:"Obras",ordem:"recentes"},
+ {id:"premiosPrefeitura",rotulo:"Prêmios Prefeitura",titulo:"Prêmios para a Prefeitura",ordem:"recentes"},
+ {id:"premiosCidade",rotulo:"Prêmios Cidade",titulo:"Prêmios Cidade",ordem:"recentes"},
+ {id:"avisos",rotulo:"Avisos",titulo:"Avisos",ordem:"recentes"},
+ {id:"prefeito",rotulo:"Prefeito",titulo:"Ações do Prefeito",ordem:"recentes"},
+ {id:"jornais",rotulo:"Jornais publicados",titulo:"Jornais publicados",ordem:"recentes"}
 ];
 /* Jornais publicados: um item por arquivo enviado. */
 var JORNAIS=[
@@ -415,6 +410,10 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 /* fotinha: capa da publicacao do Instagram, baixada para assets/fotos/
    (o link remoto do Instagram nao carrega na pagina publicada) */
 function foto(code){return (window.__fotos&&window.__fotos[code])||("https://www.instagram.com/p/"+code+"/media/?size=t")}
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="IMG"&&t.classList.contains("foto-img"))t.remove();
+},true);
 function linkPost(p){return "https://www.instagram.com/"+(p.reel?"reel":"p")+"/"+p.code+"/"}
 function dataCurta(iso){var p=iso.split("-");return (+p[2])+" "+MESES3[+p[1]-1]+" "+p[0]}
 function periodo(it){
@@ -424,17 +423,14 @@ function periodo(it){
   if(a[0]===b[0])return (+a[2])+" "+MESES3[+a[1]-1]+" – "+(+b[2])+" "+MESES3[+b[1]-1]+" "+a[0];
   return dataCurta(it.ini)+" – "+dataCurta(it.fim);
 }
-var totalPosts=0,cruzTotal=0,ultima="";
+var ultima="";
 var selSec=document.getElementById("selSec");
 var POR_PAGINA=50, FONTES_VISIVEIS=20;
 var estado={pagina:"tudo",sec:-1,ano:"",q:"",ordem:"recentes",pag:1};
-var atuais=[], abertos={};
+var atuais=[], abertos={}, legendas={}, legendasFonteAbertas={};
 function atualizarResumo(){
   var vis=itens.filter(function(i){return !i.oculto});
-  totalPosts=vis.reduce(function(a,i){return a+i.posts.length},0);
-  cruzTotal=vis.filter(function(i){return i.cruz}).length;
   ultima=vis.reduce(function(a,i){return i.fim>a?i.fim:a},"");
-  document.getElementById("stats").innerHTML="<b>"+fmt(vis.length)+"</b> coisas feitas · <b>"+fmt(totalPosts)+"</b> publicações-fonte · <b>"+SECS.length+"</b> secretarias · <b>★ "+fmt(cruzTotal)+"</b> também no prefeito · planilha ligada";
   document.getElementById("abas").innerHTML=PAGINAS.map(function(p){
     return '<button class="aba" data-pagina="'+p.id+'">'+p.rotulo+'<span class="q">'+fmt(contaPagina(p.id))+'</span></button>';
   }).join("");
@@ -506,47 +502,107 @@ function filtrados(){
   return r;
 }
 
+/* Legenda da publicação (coluna E da planilha), buscada só a do post
+   clicado e guardada na memória da página: clicar na fotinha abre a
+   legenda embaixo do item, sem baixar as 1.353 legendas de uma vez. */
+function pedirLegenda(code){
+  if(!code||legendas[code])return;
+  if(!/^[A-Za-z0-9_-]+$/.test(code)){legendas[code]={estado:"erro"};return;}
+  legendas[code]={estado:"carregando"};
+  var url="https://docs.google.com/spreadsheets/d/"+PLANILHA_ID+
+    "/gviz/tq?tqx=out:csv&gid="+PLANILHA_GID+
+    "&tq="+encodeURIComponent("select E,F where F contains '"+code+"'")+
+    "&_t="+Date.now();
+  var opcoes={cache:"no-store"},timer=null;
+  if(window.AbortController){
+    var ctrl=new AbortController();
+    opcoes.signal=ctrl.signal;
+    timer=setTimeout(function(){ctrl.abort();},20000);
+  }
+  fetch(url,opcoes).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.text();
+  }).then(function(texto){
+    if(timer)clearTimeout(timer);
+    var linhasCsv=parseCsv(texto),achada=null;
+    for(var i=1;i<linhasCsv.length;i++){
+      if(codigoDoLink(linhasCsv[i][1])===code){achada=String(linhasCsv[i][0]||"").trim();break;}
+    }
+    legendas[code]=achada?{estado:"ok",texto:achada}:{estado:"vazia"};
+    render();
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    legendas[code]={estado:"erro"};
+    render();
+  });
+}
+function legendaTextoHtml(texto){
+  return esc(texto).replace(/https?:\/\/[^\s<]+/g,function(u){
+    return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';
+  });
+}
+function legendaHtml(p){
+  var lg=legendas[p.code];
+  var html='<div class="legenda-cab"><span>'+dataCurta(p.data)+(p.reel?" · reel":"")+
+    ' · ♥ '+fmt(p.likes)+'</span>'+
+    '<a href="'+linkPost(p)+'" target="_blank" rel="noopener">Abrir no Instagram ↗</a></div>';
+  if(lg&&lg.estado==="ok")
+    html+='<div class="legenda-texto">'+legendaTextoHtml(lg.texto)+'</div>';
+  else if(lg&&lg.estado==="erro")
+    html+='<p class="legenda-status"><button type="button" data-legenda-retry="'+esc(p.code)+'">Tentar de novo</button></p>';
+  return html;
+}
+
 function fontesHtml(it,todas){
   var posts=it.posts.slice().sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:b.likes-a.likes});
   var vis=todas?posts:posts.slice(0,FONTES_VISIVEIS);
-  var html='<div class="fontes" style="--c:'+CORES[it.sec]+'"><div class="f-cab">Publicações-fonte · '+
-    fmt(it.posts.length)+(it.posts.length===1?" publicação":" publicações")+' no Instagram</div>';
-  html+=vis.map(function(p){
-    return '<div class="fonte">'+
-     '<a class="mini" href="'+linkPost(p)+'" target="_blank" rel="noopener" aria-label="Abrir no Instagram: '+esc(p.tema)+'">'+
-       '<img src="'+foto(p.code)+'" alt="" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></a>'+
-     '<span class="f-data">'+dataCurta(p.data)+(p.reel?" · reel":"")+'</span>'+
-     '<a class="f-tema" href="'+linkPost(p)+'" target="_blank" rel="noopener">'+esc(p.tema)+'</a>'+
-     '<span class="f-likes">♥ '+fmt(p.likes)+'</span>'+
-     '<a class="f-seta" href="'+linkPost(p)+'" target="_blank" rel="noopener" aria-label="Abrir no Instagram">↗</a>'+
+  var capa=it.capa;
+  var html='<div class="fontes" style="--c:'+CORES[it.sec]+'">'+
+    '<div class="legenda-bloco">'+
+     '<a class="legenda-foto" href="'+linkPost(capa)+'" target="_blank" rel="noopener" aria-label="Abrir no Instagram: '+esc(capa.tema)+'">'+
+       '<span class="ini">'+esc(SECS[it.sec].charAt(0))+'</span>'+
+       '<img class="foto-img" src="'+foto(capa.code)+'" alt="Foto da publicação: '+esc(capa.tema)+'">'+
+       (capa.reel?'<span class="play">▶ reel</span>':"")+'</a>'+
+     '<div>'+legendaHtml(capa)+'</div>'+
     '</div>';
-  }).join("");
-  if(!todas&&posts.length>FONTES_VISIVEIS)
-    html+='<button class="mostrar-todas" data-todas="'+it.id+'">Mostrar todas as '+fmt(posts.length)+' publicações-fonte ↓</button>';
+  if(posts.length>1){
+    html+=vis.map(function(p){
+      var legAberta=!!legendasFonteAbertas[p.code];
+      return '<div class="fonte">'+
+       '<a class="mini" href="'+linkPost(p)+'" target="_blank" rel="noopener" aria-label="Abrir no Instagram: '+esc(p.tema)+'">'+
+         '<img class="foto-img" src="'+foto(p.code)+'" alt="" loading="lazy"></a>'+
+       '<div class="f-meio"><span class="f-data">'+dataCurta(p.data)+(p.reel?" · reel":"")+'</span>'+
+       '<a class="f-tema" href="'+linkPost(p)+'" target="_blank" rel="noopener">'+esc(p.tema)+'</a></div>'+
+       '<span class="f-likes">♥ '+fmt(p.likes)+'</span>'+
+       '<button type="button" class="btn-legenda" data-legenda="'+esc(p.code)+'" aria-expanded="'+legAberta+'">legenda</button>'+
+       '<a class="f-seta" href="'+linkPost(p)+'" target="_blank" rel="noopener" aria-label="Abrir no Instagram">↗</a>'+
+      '</div>'+(legAberta?'<div class="fonte-legenda">'+legendaHtml(p)+'</div>':"");
+    }).join("");
+    if(!todas&&posts.length>FONTES_VISIVEIS)
+      html+='<button class="mostrar-todas" data-todas="'+it.id+'">Mostrar todas ↓</button>';
+  }
   return html+"</div>";
 }
 
-function linha(it,rank){
+function linha(it,eager){
   var aberto=!!abertos[it.id];
-  var n=it.posts.length;
   var selo="";
   if(it.frota)selo+='<span class="frota-selo">Renovação da frota</span><span class="selo-leg">'+esc(it.frotaLabel)+'</span>';
   return '<article class="linha'+(aberto?" aberta":"")+'" style="--c:'+CORES[it.sec]+'">'+
-   '<button class="fotinha" data-abre="'+it.id+'" aria-expanded="'+aberto+'" aria-label="Ver publicações-fonte: '+esc(it.titulo)+'">'+
+   '<button class="fotinha" data-abre="'+it.id+'" aria-expanded="'+aberto+'" aria-label="Ver foto e legenda: '+esc(it.titulo)+'">'+
      '<span class="ini">'+esc(SECS[it.sec].charAt(0))+'</span>'+
-     '<img src="'+foto(it.capa.code)+'" alt="" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()">'+
+     '<img class="foto-img" src="'+foto(it.capa.code)+'" alt=""'+(eager?'':' loading="lazy"')+'>'+
      (it.capa.reel?'<span class="play">▶ reel</span>':"")+'</button>'+
-   '<div class="data">'+(rank?'<span class="rank">#'+rank+'</span>':"")+periodo(it)+'</div>'+
+   '<div class="data">'+periodo(it)+'</div>'+
    '<div class="tema"><button class="tit" data-abre="'+it.id+'" aria-expanded="'+aberto+'">'+esc(it.titulo)+'</button>'+
      '<div class="meta">'+selo+'<span class="cat">'+CATS[it.cat]+'</span>'+
      '<span class="sec"><i></i>'+esc(SECS[it.sec])+'</span>'+
      '<span class="dt">'+periodo(it)+'</span>'+
-     '<span class="nposts">'+(n===1?"1 publicação-fonte":fmt(n)+" publicações agrupadas")+'</span>'+
      (it.cruz?'<a class="pref" href="https://www.instagram.com/reel/'+it.cruz+'/" target="_blank" rel="noopener">★ também no prefeito ↗</a>':"")+
      '</div></div>'+
    '<div class="col-sec">'+esc(SECS[it.sec])+'</div>'+
    '<div class="curtidas">♥ <b>'+fmt(it.likes)+'</b></div>'+
-   '<button class="seta" data-abre="'+it.id+'" aria-expanded="'+aberto+'" aria-label="'+(aberto?"Fechar":"Abrir")+' publicações-fonte">'+(aberto?"▾":"▸")+'</button>'+
+   '<button class="seta" data-abre="'+it.id+'" aria-expanded="'+aberto+'" aria-label="'+(aberto?"Fechar":"Abrir")+' foto e legenda">'+(aberto?"▾":"▸")+'</button>'+
   '</article>'+(aberto?fontesHtml(it,abertos[it.id]==="todas"):"");
 }
 
@@ -573,10 +629,8 @@ function render(){
   if(ehJornais){
     document.querySelectorAll(".aba").forEach(function(a){a.classList.toggle("on",a.dataset.pagina===estado.pagina)});
     document.getElementById("pagTitulo").textContent=pag.titulo;
-    document.getElementById("pagDesc").textContent=pag.desc+" "+fmt(JORNAIS.length)+(JORNAIS.length===1?" jornal publicado.":" jornais publicados.");
     document.getElementById("list").innerHTML=jornaisHtml();
     document.getElementById("paginacao").innerHTML="";
-    document.getElementById("pagInfo").textContent="";
     try{history.replaceState(null,"","#jornais")}catch(e){}
     return;
   }
@@ -587,21 +641,13 @@ function render(){
   var temFiltro=estado.q||estado.sec>=0||estado.ano;
   document.getElementById("limpar").classList.toggle("show",!!temFiltro);
   document.getElementById("pagTitulo").textContent=pag.titulo;
-  var extra=[];
-  if(estado.sec>=0)extra.push(SECS[estado.sec]);
-  if(estado.ano)extra.push(estado.ano);
-  if(estado.q)extra.push("“"+document.getElementById("q").value.trim()+"”");
-  var fontes=atuais.reduce(function(a,i){return a+i.posts.length},0);
-  document.getElementById("pagDesc").textContent=pag.desc+" "+fmt(atuais.length)+" "+pag.sub+
-    " · "+fmt(fontes)+(fontes===1?" publicação-fonte":" publicações-fonte")+
-    (extra.length?" · "+extra.join(" · "):"")+". Clique numa linha para ver as fontes.";
 
   var totalPags=Math.max(1,Math.ceil(atuais.length/POR_PAGINA));
   if(estado.pag>totalPags)estado.pag=totalPags;
   var ini=(estado.pag-1)*POR_PAGINA, vis=atuais.slice(ini,ini+POR_PAGINA);
   var list=document.getElementById("list");
   if(!atuais.length){
-    list.innerHTML='<div class="empty"><div class="big">Nada por aqui.</div>Nenhuma coisa feita bate com esse filtro. Tente outro tema ou limpe os filtros.</div>';
+    list.innerHTML='<div class="empty"><div class="big">Nada por aqui.</div></div>';
   }else{
     var html="",grupo=null;
     vis.forEach(function(it,i){
@@ -612,20 +658,16 @@ function render(){
         if(chave==="exata"){
           var qe=atuais.filter(function(x){return nivel(x)===0}).length;
           html+='<div class="mes"><span>Correspondência exata</span><span>'+fmt(qe)+(qe===1?" item":" itens")+'</span></div>';
-          if(buscaFrota())html+='<div class="frota-nota"><b>Renovação da frota — veículos comprados</b>: '+
-            'Motoniveladora (patrol) · Veículo Duster GCM · Oroch Saúde · Spin Saúde · Argo Saúde · Van Saúde · mamógrafo (micro-ônibus). '+
-            'Com publicação-fonte abaixo: patrol (19/05/2026), viatura Duster da Guarda (09/11/2026) e dois veículos 0km da Saúde (22/07/2026, sem modelo no título). '+
-            'Oroch, Spin, Argo e Van estão sem post próprio nomeando o modelo nesta base.</div>';
         }else if(chave==="relacionados"){
           var qrel=atuais.filter(function(x){return nivel(x)>=2}).length;
-          html+='<div class="mes avisos-band"><span>Temas relacionados — sinônimos e grupo</span><span>'+fmt(qrel)+(qrel===1?" item":" itens")+'</span></div>';
+          html+='<div class="mes avisos-band"><span>Temas relacionados</span><span>'+fmt(qrel)+(qrel===1?" item":" itens")+'</span></div>';
         }else{
           var p=m.split("-");
           var qtd=atuais.filter(function(x){return (estado.ordem==="antigos"?x.ini:x.fim).slice(0,7)===m}).length;
           html+='<div class="mes"><span>'+MESES[+p[1]-1]+' de '+p[0]+'</span><span>'+fmt(qtd)+(qtd===1?" item":" itens")+'</span></div>';
         }
       }
-      html+=linha(it,0);
+      html+=linha(it,i<8);
     });
     list.innerHTML=html;
   }
@@ -643,8 +685,6 @@ function render(){
   });
   botoes+='<button data-pag="prox" '+(estado.pag>=totalPags?"disabled":"")+'>Próxima →</button>';
   nav.innerHTML=totalPags>1?botoes:"";
-  document.getElementById("pagInfo").textContent=atuais.length?
-    "Página "+estado.pag+" de "+totalPags+" · mostrando "+(ini+1)+"–"+(ini+vis.length)+" de "+fmt(atuais.length):"";
   try{history.replaceState(null,"","#"+estado.pagina+(estado.pag>1?"/"+estado.pag:""))}catch(e){}
 }
 function aplicar(resetPag){
@@ -653,12 +693,26 @@ function aplicar(resetPag){
 }
 
 document.getElementById("list").addEventListener("click",function(e){
+  var retry=e.target.closest("[data-legenda-retry]");
+  if(retry){delete legendas[retry.dataset.legendaRetry];pedirLegenda(retry.dataset.legendaRetry);render();return}
+  var leg=e.target.closest("[data-legenda]");
+  if(leg){
+    var code=leg.dataset.legenda;
+    if(legendasFonteAbertas[code])delete legendasFonteAbertas[code];
+    else{legendasFonteAbertas[code]=1;pedirLegenda(code);}
+    render();return;
+  }
   var todas=e.target.closest("[data-todas]");
   if(todas){abertos[todas.dataset.todas]="todas";render();return}
   var abre=e.target.closest("[data-abre]");
   if(!abre)return;
   var id=abre.dataset.abre;
-  if(abertos[id])delete abertos[id];else abertos[id]=1;
+  if(abertos[id])delete abertos[id];
+  else{
+    abertos[id]=1;
+    var it=itens.filter(function(x){return String(x.id)===String(id)})[0];
+    if(it&&it.capa)pedirLegenda(it.capa.code);
+  }
   render();
 });
 document.getElementById("abas").addEventListener("click",function(e){
@@ -698,32 +752,8 @@ document.getElementById("paginacao").addEventListener("click",function(e){
 })();
 aplicar(false);
 
-/* ===== planilha ligada: leitura ao abrir, no botão e a cada minuto =====
-   verde pulsando = planilha lida · amarelo = lendo · vermelho = não deu
-   para ler (o site segue com a última base boa, embutida ou já lida).
-   Posts novos do Instagram entram na base e na planilha a cada 12 horas
-   (última conferência: 17/12/2026 às 10:52); edição feita na planilha
-   aparece aqui na leitura seguinte, sem esperar as 12 horas. */
-function setSyncStatus(mode,text){
-  document.querySelectorAll(".sync-dot").forEach(function(d){
-    d.classList.remove("ok","busy","err");
-    if(mode)d.classList.add(mode);
-  });
-  ["syncText","syncText2"].forEach(function(id){
-    var el=document.getElementById(id); if(el&&text)el.textContent=text;
-  });
-  var mini=document.getElementById("syncMini");
-  if(mini)mini.textContent=mode==="ok"?"planilha ligada":mode==="busy"?"lendo planilha…":"verificar";
-}
-function horaAgora(){
-  return new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-}
-/* relógio ao vivo ao lado do pontinho: prova de que a página está viva agora */
-function tiqueRelogio(){
-  var el=document.getElementById("relogio");
-  if(el)el.textContent="· agora "+horaAgora();
-}
-tiqueRelogio(); setInterval(tiqueRelogio,1000);
+/* Leitura da planilha em silêncio: ao abrir e a cada minuto; se falhar,
+   a página segue com a última base boa, sem aviso na tela. */
 
 function parseCsv(texto){
   var linhas=[],linha=[],campo="",aspas=false,i,c;
@@ -786,8 +816,7 @@ function moda(valores){
   return melhor;
 }
 
-/* Aplica as linhas da planilha sobre a base embutida. Devolve o resumo
-   do que mudou em relação à base, para o status mostrar. */
+/* Aplica as linhas da planilha sobre a base embutida. */
 function aplicarPlanilha(linhasCsv){
   if(!linhasCsv.length)throw new Error("planilha vazia");
   var cab=linhasCsv[0].map(function(h){return norm(String(h||"").trim())});
@@ -915,12 +944,8 @@ function aplicarPlanilha(linhasCsv){
 var ultimoCsv="",lendoPlanilha=false,planilhaLida=false;
 function sincronizarPlanilha(manual){
   if(lendoPlanilha)return;
-  if(!navigator.onLine){
-    setSyncStatus("err","Sem conexão agora · mostrando a base já carregada · edição na planilha aparece quando voltar a conexão");
-    return;
-  }
+  if(!navigator.onLine)return;
   lendoPlanilha=true;
-  if(manual||!planilhaLida)setSyncStatus("busy","Lendo a planilha…");
   /* só as colunas que o site usa (a legenda, coluna E, fica de fora);
      M e N são as colunas livres de categoria/ocultar */
   var url="https://docs.google.com/spreadsheets/d/"+PLANILHA_ID+
@@ -940,39 +965,17 @@ function sincronizarPlanilha(manual){
   }).then(function(texto){
     if(timer)clearTimeout(timer);
     lendoPlanilha=false;
-    if(texto===ultimoCsv&&planilhaLida){
-      setSyncStatus("ok",textoPlanilha());
-      return;
-    }
-    var resumo=aplicarPlanilha(parseCsv(texto));
+    if(texto===ultimoCsv&&planilhaLida)return;
+    aplicarPlanilha(parseCsv(texto));
     ultimoCsv=texto;
     planilhaLida=true;
     atualizarResumo();
     aplicar(false);
-    setSyncStatus("ok",textoPlanilha(resumo));
   }).catch(function(){
     if(timer)clearTimeout(timer);
     lendoPlanilha=false;
-    setSyncStatus("err",planilhaLida?
-      "Não consegui reler a planilha agora · mostrando a última leitura boa":
-      "Não consegui ler a planilha agora · mostrando a base embutida de 17/12/2026 · toque em Verificar agora");
   });
 }
-var ultimoResumo=null;
-function textoPlanilha(resumo){
-  if(resumo)ultimoResumo=resumo;
-  var r=ultimoResumo||{linhas:0,editadas:0,novas:0,removidas:0};
-  var partes=["Planilha ligada"];
-  if(r.editadas)partes.push(r.editadas+(r.editadas===1?" edição sua aplicada":" edições suas aplicadas"));
-  if(r.novas)partes.push(r.novas+(r.novas===1?" linha nova":" linhas novas"));
-  if(r.removidas)partes.push(r.removidas+(r.removidas===1?" publicação fora do site":" publicações fora do site"));
-  partes.push("post mais recente: "+(ultima?dataCurta(ultima):"—"));
-  return partes.join(" · ");
-}
-document.getElementById("verificar").addEventListener("click",function(){sincronizarPlanilha(true);});
-window.addEventListener("offline",function(){
-  setSyncStatus("err","Sem conexão agora · mostrando a base já carregada");
-});
 window.addEventListener("online",function(){sincronizarPlanilha(true);});
 document.addEventListener("visibilitychange",function(){
   if(!document.hidden)sincronizarPlanilha(false);

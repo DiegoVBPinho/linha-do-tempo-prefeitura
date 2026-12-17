@@ -287,6 +287,12 @@ button.seta{cursor:pointer;padding:6px 0 6px 8px}
   Fonte: Instagram <a href="https://www.instagram.com/prefeiturasrs/" target="_blank" rel="noopener">@prefeiturasrs</a>, de 1º de janeiro de 2025 até a atualidade. As 1.353 publicações foram agrupadas em <b>984 coisas feitas</b>: convite e pós-evento viram um item só (a Festa de Santa Rita 2026, por exemplo, reúne 114 publicações num item). Clique numa linha para ver as publicações-fonte, com link para o Instagram — é a rastreabilidade de cada item. ★ = também saiu no <a href="https://www.instagram.com/leandromendes.srs/" target="_blank" rel="noopener">@leandromendes.srs</a>. <b>Prêmios Prefeitura</b> = o que a Prefeitura e o município ganharam. <b>Prêmios Cidade</b> = pessoas, atletas, equipes, empresas e entidades da cidade que ganharam prêmio. Buscando carro/frota/van, as compras de veículos vêm primeiro, agrupadas como <b>Renovação da frota — veículos comprados</b> (patrol e Duster com publicação-fonte; Oroch, Spin, Argo e Van sem post nomeando o modelo nesta base); exposição de carros antigos vai para temas relacionados, no fim. <span class="sync-status" style="display:inline-flex;vertical-align:middle;margin-left:6px"><span class="sync-dot busy" title="Status de atualização"></span><span id="syncText2"></span></span> O site lê direto da <a href="https://docs.google.com/spreadsheets/d/1tJiNdAPBGgx0lDqmal4JkskiuVefyySYW15Mck7hJtM/edit?usp=drivesdk" target="_blank" rel="noopener">planilha</a>: mudou a secretaria, o tema, a data ou as curtidas de uma publicação lá, muda aqui ao recarregar a página — ou em até um minuto, com a página aberta. Linha nova na planilha entra como item novo; linha apagada sai do site. O agrupamento (convite + pós-evento num item só) fica na base do site; para corrigir a categoria pela planilha, escreva <b>categoria</b> na primeira coluna livre (M) e preencha Eventos, Ações, Obras, Prêmios Prefeitura, Prêmios Cidade ou Avisos. Para tirar uma publicação do site sem apagar a linha, crie a coluna <b>ocultar</b> (N) e marque x. Posts novos do Instagram entram na atualização de 12 horas, já agrupados no item certo e também na planilha.
 </div></footer>
 
+<script src="fotos-1.js"></script>
+<script src="fotos-2.js"></script>
+<script src="fotos-3.js"></script>
+<script src="fotos-4.js"></script>
+<script src="fotos-5.js"></script>
+<script src="fotos-6.js"></script>
 <script src="jornal-1.js"></script>
 <script src="jornal-2.js"></script>
 <script src="jornal-3.js"></script>
@@ -408,7 +414,7 @@ function fmt(n){return n.toLocaleString("pt-BR")}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* fotinha: capa da publicacao do Instagram, baixada para assets/fotos/
    (o link remoto do Instagram nao carrega na pagina publicada) */
-function foto(code){return "assets/fotos/"+code+".jpg"}
+function foto(code){return (window.__fotos&&window.__fotos[code])||("https://www.instagram.com/p/"+code+"/media/?size=t")}
 function linkPost(p){return "https://www.instagram.com/"+(p.reel?"reel":"p")+"/"+p.code+"/"}
 function dataCurta(iso){var p=iso.split("-");return (+p[2])+" "+MESES3[+p[1]-1]+" "+p[0]}
 function periodo(it){

@@ -956,11 +956,10 @@ var ultimoResumo=null;
 function textoPlanilha(resumo){
   if(resumo)ultimoResumo=resumo;
   var r=ultimoResumo||{linhas:0,editadas:0,novas:0,removidas:0};
-  var partes=["Planilha ligada · lida às "+horaAgora()];
+  var partes=["Planilha ligada"];
   if(r.editadas)partes.push(r.editadas+(r.editadas===1?" edição sua aplicada":" edições suas aplicadas"));
   if(r.novas)partes.push(r.novas+(r.novas===1?" linha nova":" linhas novas"));
   if(r.removidas)partes.push(r.removidas+(r.removidas===1?" publicação fora do site":" publicações fora do site"));
-  if(!r.editadas&&!r.novas&&!r.removidas)partes.push("editou na planilha, muda aqui");
   partes.push("post mais recente: "+(ultima?dataCurta(ultima):"—"));
   return partes.join(" · ");
 }

@@ -450,7 +450,7 @@ button.seta{cursor:pointer;padding:6px 0 6px 8px}
 
 <footer class="rodape">© Diego Victor Boareto Pinho</footer>
 
-<script src="jornal-arquivo-1.js"></script><script src="jornal-arquivo-2.js"></script><script src="jornal-arquivo-3.js"></script><script src="jornal-arquivo-4.js"></script><script src="jornal-arquivo-5.js"></script><script src="jornal-arquivo-6.js"></script><script src="jornal-arquivo-7.js"></script><script src="jornal-arquivo-8.js"></script><script src="jornal-arquivo-9.js"></script><script src="jornal-arquivo-10.js"></script><script src="jornal-arquivo-11.js"></script><script>
+<script src="fotos-1.js"></script><script src="fotos-2.js"></script><script src="fotos-3.js"></script><script src="fotos-4.js"></script><script src="fotos-5.js"></script><script src="fotos-6.js"></script><script src="jornal-arquivo-1.js"></script><script src="jornal-arquivo-2.js"></script><script src="jornal-arquivo-3.js"></script><script src="jornal-arquivo-4.js"></script><script src="jornal-arquivo-5.js"></script><script src="jornal-arquivo-6.js"></script><script src="jornal-arquivo-7.js"></script><script src="jornal-arquivo-8.js"></script><script src="jornal-arquivo-9.js"></script><script src="jornal-arquivo-10.js"></script><script src="jornal-arquivo-11.js"></script><script>
 var SECS=["Cultura", "Saúde", "Governo e Administração", "Obras e Infraestrutura", "Desenvolvimento Econômico", "Educação", "Esporte e Lazer", "Meio Ambiente", "Assistência Social", "Segurança e Defesa Civil", "Agricultura", "Epidemiologia"];
 var CORES=["#c2187a","#c62828","#1565c0","#b8860b","#6a3ec9","#00838f","#2e7d32","#1b8a5a","#d35400","#546e7a","#558b2f","#6d4c41"];
 /* Sem categoria "Ações": quem era Ações (índice 1 nos dados) foi realocado
@@ -2069,7 +2069,7 @@ function fmt(n){return n.toLocaleString("pt-BR")}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* fotinha: capa da publicacao do Instagram, baixada para assets/fotos/
    (o link remoto do Instagram nao carrega na pagina publicada) */
-function foto(code){return "assets/fotos/"+code+".jpg"}
+function foto(code){return (window.__fotos||{})[code]||""}
 document.addEventListener("error",function(e){
   var t=e.target;
   if(t&&t.tagName==="IMG"&&t.classList.contains("foto-img"))t.remove();
